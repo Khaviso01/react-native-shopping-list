@@ -81,3 +81,9 @@ export default function FilterMenu({ visible, filter, sort, onFilterChange, onSo
     </ModalShell>
   );
 }
+
+const styles = StyleSheet.create({
+  title: { fontFamily: fonts.extrabold, fontSize: 24, letterSpacing: -0.5, color: colors.ink },
+  group: { marginTop: 14 },
+  
+});
