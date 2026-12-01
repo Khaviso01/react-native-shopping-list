@@ -15,3 +15,25 @@ interface ConfirmDialogProps {
   onCancel: () => void;
 }
 
+// "Are you sure?" popup with a red bin icon.
+// Used before deleting an item, clearing purchased items, or deleting everything.
+export default function ConfirmDialog({
+  visible, title, message, confirmLabel = 'Delete', onConfirm, onCancel,
+}: ConfirmDialogProps) {
+  return (
+    <ModalShell visible={visible} onClose={onCancel} variant="dialog">
+      <View style={styles.iconCircle}>
+        <Ionicons name="trash-outline" size={30} color={colors.danger} />
+      </View>
+
+      <Text accessibilityRole="header" style={styles.title}>{title}</Text>
+      <Text style={styles.message}>{message}</Text>
+
+      <View style={styles.buttons}>
+        <Button title={confirmLabel} onPress={onConfirm} />
+        <Button title="Cancel" variant="secondary" onPress={onCancel} />
+      </View>
+    </ModalShell>
+  );
+}
+
