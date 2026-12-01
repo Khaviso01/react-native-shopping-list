@@ -15,3 +15,12 @@ export const colors = {
   white: '#FFFFFF',
   overlay: 'rgba(20,18,15,0.55)',
 };
+
+// Geist font names. On React Native every weight is a separate font file
+export const fonts = {
+  regular: 'Geist_400Regular',
+  medium: 'Geist_500Medium',
+  semibold: 'Geist_600SemiBold',
+  bold: 'Geist_700Bold',
+  extrabold: 'Geist_800ExtraBold',
+};
