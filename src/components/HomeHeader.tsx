@@ -57,7 +57,21 @@ export default function HomeHeader({ userName, stats, onFilterPress }: HomeHeade
 
         <ProgressRing percent={stats.percent} />
       </View>
-      
+
+      <View style={styles.listTitleRow}>
+        <Text accessibilityRole="header" style={styles.listTitle}>My List</Text>
+
+        <Pressable
+          onPress={onFilterPress}
+          hitSlop={10}
+          style={styles.filterButton}
+          accessibilityRole="button"
+          accessibilityLabel="Filter and sort list"
+        >
+          <MaterialCommunityIcons name="filter-variant" size={28} color={colors.ink} />
+        </Pressable>
+      </View>
+
     </View>
   );
 }
