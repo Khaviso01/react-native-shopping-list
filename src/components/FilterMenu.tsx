@@ -10,3 +10,10 @@ export type FilterKey = 'all' | 'toBuy' | 'purchased';
 
 // Supported shopping list sort orders
 export type SortKey = 'newest' | 'az';
+
+// The choices shown in the menu
+export const FILTER_OPTIONS: { key: FilterKey; label: string }[] = [
+  { key: 'all', label: 'All items' },
+  { key: 'toBuy', label: 'To buy' },
+  { key: 'purchased', label: 'Purchased' },
+];
