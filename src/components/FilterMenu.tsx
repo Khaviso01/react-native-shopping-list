@@ -17,3 +17,9 @@ export const FILTER_OPTIONS: { key: FilterKey; label: string }[] = [
   { key: 'toBuy', label: 'To buy' },
   { key: 'purchased', label: 'Purchased' },
 ];
+
+// Sort choices shown in the list filter and sort modal
+export const SORT_OPTIONS: { key: SortKey; label: string }[] = [
+  { key: 'newest', label: 'Newest first' },
+  { key: 'az', label: 'A to Z' },
+];
