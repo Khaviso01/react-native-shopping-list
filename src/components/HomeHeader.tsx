@@ -27,7 +27,19 @@ export default function HomeHeader({ userName, stats, onFilterPress }: HomeHeade
 
   return (
     <View>
-      
+      <View style={styles.greetingRow}>
+        <View style={styles.greetingText}>
+          <Text accessibilityRole="header" style={styles.greeting}>
+            {getGreeting()},{'\n'}
+            {userName} 👋
+          </Text>
+          <Text style={styles.subtitle}>Here’s your shopping list.</Text>
+        </View>
+
+        <View style={styles.avatar} accessibilityLabel={`Signed in as ${userName}`}>
+          <Text style={styles.avatarText}>{initials}</Text>
+        </View>
+      </View>
     </View>
   );
 }
