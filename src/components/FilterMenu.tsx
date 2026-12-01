@@ -85,5 +85,14 @@ export default function FilterMenu({ visible, filter, sort, onFilterChange, onSo
 const styles = StyleSheet.create({
   title: { fontFamily: fonts.extrabold, fontSize: 24, letterSpacing: -0.5, color: colors.ink },
   group: { marginTop: 14 },
+  groupTitle: { fontFamily: fonts.semibold, fontSize: 14, color: colors.muted, marginBottom: 6 },
+  option: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    minHeight: 48,
+    paddingHorizontal: 14,
+    borderRadius: radius.medium,
+  },
   
 });
