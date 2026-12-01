@@ -40,6 +40,24 @@ export default function HomeHeader({ userName, stats, onFilterPress }: HomeHeade
           <Text style={styles.avatarText}>{initials}</Text>
         </View>
       </View>
+
+       <View
+        style={styles.summary}
+        accessible
+        accessibilityLabel={`${stats.total} items, ${stats.toBuy} to buy, ${stats.percent} percent purchased`}
+      >
+        <Ionicons name="bag-handle-outline" size={40} color={colors.accent} />
+
+        <View style={styles.summaryText}>
+          <Text style={styles.summaryTitle}>
+            <Text style={styles.summaryNumber}>{stats.total}</Text> {stats.total === 1 ? 'Item' : 'Items'}
+          </Text>
+          <Text style={styles.summarySub}>{stats.toBuy} to buy</Text>
+        </View>
+
+        <ProgressRing percent={stats.percent} />
+      </View>
+      
     </View>
   );
 }
