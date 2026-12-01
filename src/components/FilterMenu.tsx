@@ -31,3 +31,53 @@ interface OptionGroupProps<Key extends string> {
   selected: Key;
   onSelect: (key: Key) => void;
 }
+
+// A titled list of options where one is selected (used for both "Show" and "Sort by")
+function OptionGroup<Key extends string>({ title, options, selected, onSelect }: OptionGroupProps<Key>) {
+  return (
+    <View accessibilityRole="radiogroup" style={styles.group}>
+      <Text style={styles.groupTitle}>{title}</Text>
+
+      {options.map((option) => {
+        const isSelected = option.key === selected;
+
+        return (
+          <Pressable
+            key={option.key}
+            onPress={() => onSelect(option.key)}
+            accessibilityRole="radio"
+            accessibilityLabel={option.label}
+            accessibilityState={{ selected: isSelected }}
+            style={[styles.option, isSelected && styles.optionSelected]}
+          >
+            <Text style={styles.optionText}>{option.label}</Text>
+            {isSelected && <Ionicons name="checkmark" size={20} color={colors.ink} />}
+          </Pressable>
+        );
+      })}
+    </View>
+  );
+}
+
+interface FilterMenuProps {
+  visible: boolean;
+  filter: FilterKey;
+  sort: SortKey;
+  onFilterChange: (filter: FilterKey) => void;
+  onSortChange: (sort: SortKey) => void;
+  onClose: () => void;
+}
+
+// Popup opened by the filter icon on the home screen
+export default function FilterMenu({ visible, filter, sort, onFilterChange, onSortChange, onClose }: FilterMenuProps) {
+  return (
+    <ModalShell visible={visible} onClose={onClose} variant="dialog">
+      <Text accessibilityRole="header" style={styles.title}>Filter and sort</Text>
+
+      <OptionGroup title="Show" options={FILTER_OPTIONS} selected={filter} onSelect={onFilterChange} />
+      <OptionGroup title="Sort by" options={SORT_OPTIONS} selected={sort} onSelect={onSortChange} />
+
+      <Button title="Done" onPress={onClose} style={styles.doneButton} />
+    </ModalShell>
+  );
+}
