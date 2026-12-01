@@ -23,3 +23,11 @@ export const SORT_OPTIONS: { key: SortKey; label: string }[] = [
   { key: 'newest', label: 'Newest first' },
   { key: 'az', label: 'A to Z' },
 ];
+
+// Props for a generic selectable option group
+interface OptionGroupProps<Key extends string> {
+  title: string;
+  options: { key: Key; label: string }[];
+  selected: Key;
+  onSelect: (key: Key) => void;
+}
