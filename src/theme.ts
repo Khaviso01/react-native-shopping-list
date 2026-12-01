@@ -24,3 +24,18 @@ export const fonts = {
   bold: 'Geist_700Bold',
   extrabold: 'Geist_800ExtraBold',
 };
+
+// Corner radius sizes
+export const radius = { small: 10, medium: 16, large: 22, pill: 999 };
+
+// Soft card shadow (web and native need different style props)
+export const shadow = Platform.select({
+  web: { boxShadow: '0px 2px 10px rgba(60,40,10,0.08)' },
+  default: {
+    shadowColor: '#3C280A',
+    shadowOpacity: 0.08,
+    shadowRadius: 8,
+    shadowOffset: { width: 0, height: 2 },
+    elevation: 2,
+  },
+});
