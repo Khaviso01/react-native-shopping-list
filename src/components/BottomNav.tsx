@@ -23,3 +23,20 @@ interface BottomNavProps {
   activeTab: TabKey;
   onChange: (tab: TabKey) => void;
 }
+
+export default function BottomNav({ activeTab, onChange }: BottomNavProps) {
+  const insets = useSafeAreaInsets();
+
+  // Same width as the main app column, so the nav lines up with the content above it
+  const { contentWidth } = useResponsive();
+
+  // The selected tab shows a filled icon, the others show an outline icon.
+  return (
+    <View
+      style={[styles.bar, { maxWidth: contentWidth, paddingBottom: Math.max(insets.bottom, 8) }]}
+      accessibilityRole="tablist"
+    >
+     
+    </View>
+  );
+}
