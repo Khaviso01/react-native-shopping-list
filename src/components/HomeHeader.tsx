@@ -19,3 +19,15 @@ function getGreeting() {
   if (hour < 18) return 'Good afternoon';
   return 'Good evening';
 }
+
+// Top of the home screen: greeting, avatar, summary card and the "My List" title
+export default function HomeHeader({ userName, stats, onFilterPress }: HomeHeaderProps) {
+  // Avatar shows the first two letters of the name
+  const initials = userName.trim().slice(0, 2).toUpperCase();
+
+  return (
+    <View>
+      
+    </View>
+  );
+}
