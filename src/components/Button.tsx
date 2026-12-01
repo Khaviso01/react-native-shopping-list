@@ -36,12 +36,16 @@ export default function Button({ title, onPress, variant = 'primary', disabled =
 }
 
 const styles = StyleSheet.create({
-  button: {
-    minHeight: 52,
-    borderRadius: radius.pill,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: 20,
-  },
-  
+    button: {
+        minHeight: 52,
+        borderRadius: radius.pill,
+        alignItems: 'center',
+        justifyContent: 'center',
+        paddingHorizontal: 20,
+    },
+    primary: { backgroundColor: colors.accent },
+    secondary: { backgroundColor: colors.chip },
+    pressed: { opacity: 0.8 },
+    disabled: { opacity: 0.5 },
+    text: { fontFamily: fonts.bold, fontSize: 16, color: colors.ink },
 });
