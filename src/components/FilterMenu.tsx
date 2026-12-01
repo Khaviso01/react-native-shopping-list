@@ -94,5 +94,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     borderRadius: radius.medium,
   },
-  
+  optionSelected: { backgroundColor: colors.accentSoft },
+  optionText: { fontFamily: fonts.semibold, fontSize: 16, color: colors.ink },
+  doneButton: { marginTop: 20 },
 });
