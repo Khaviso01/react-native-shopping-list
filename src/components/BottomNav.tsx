@@ -60,3 +60,30 @@ export default function BottomNav({ activeTab, onChange }: BottomNavProps) {
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  // The bar fills the width of the app column (maxWidth is set above)
+  bar: {
+    width: '100%',
+    backgroundColor: colors.bg,
+    borderTopWidth: 1,
+    borderTopColor: colors.line,
+    paddingTop: 8,
+  },
+  // Tabs are spread evenly across the full bar
+  row: { width: '100%', flexDirection: 'row', paddingHorizontal: 12 },
+  tabWrapper: { flex: 1, alignItems: 'center' },
+  tab: {
+    minWidth: 76,
+    minHeight: 56,
+    paddingHorizontal: 16,
+    paddingVertical: 6,
+    borderRadius: radius.medium,
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 2,
+  },
+  tabActive: { backgroundColor: colors.accentSoft },
+  label: { fontFamily: fonts.medium, fontSize: 12, color: colors.ink },
+  labelActive: { fontFamily: fonts.bold },
+});
