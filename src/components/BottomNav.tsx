@@ -36,7 +36,27 @@ export default function BottomNav({ activeTab, onChange }: BottomNavProps) {
       style={[styles.bar, { maxWidth: contentWidth, paddingBottom: Math.max(insets.bottom, 8) }]}
       accessibilityRole="tablist"
     >
-     
+     <View style={styles.row}>
+        {TABS.map((tab) => {
+          const isActive = activeTab === tab.key;
+
+          return (
+            <Pressable
+              key={tab.key}
+              onPress={() => onChange(tab.key)}
+              accessibilityRole="tab"
+              accessibilityLabel={tab.label}
+              accessibilityState={{ selected: isActive }}
+              style={styles.tabWrapper}
+            >
+              <View style={[styles.tab, isActive && styles.tabActive]}>
+                <Ionicons name={isActive ? tab.icon : tab.iconOutline} size={24} color={colors.ink} />
+                <Text style={[styles.label, isActive && styles.labelActive]}>{tab.label}</Text>
+              </View>
+            </Pressable>
+          );
+        })}
+      </View>
     </View>
   );
 }
