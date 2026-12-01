@@ -11,3 +11,25 @@ interface ButtonProps {
   style?: StyleProp<ViewStyle>;
 }
 
+// Big rounded button. Use variant="secondary" for the grey version.
+export default function Button({ title, onPress, variant = 'primary', disabled = false, style }: ButtonProps) {
+  const isPrimary = variant === 'primary';
+
+  return (
+    <Pressable
+      onPress={onPress}
+      disabled={disabled}
+      accessibilityRole="button"
+      accessibilityLabel={title}
+      accessibilityState={{ disabled }}
+      style={({ pressed }) => [
+        styles.button,
+        isPrimary ? styles.primary : styles.secondary,
+        pressed && styles.pressed,
+        disabled && styles.disabled,
+        style,
+      ]}
+    >
+    </Pressable>
+  );
+}
