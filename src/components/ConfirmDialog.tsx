@@ -37,3 +37,18 @@ export default function ConfirmDialog({
   );
 }
 
+const styles = StyleSheet.create({
+  iconCircle: {
+    alignSelf: 'center',
+    width: 68,
+    height: 68,
+    borderRadius: 34,
+    backgroundColor: colors.dangerSoft,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 12,
+  },
+  title: { fontFamily: fonts.extrabold, fontSize: 26, letterSpacing: -0.5, textAlign: 'center', color: colors.ink },
+  message: { fontFamily: fonts.regular, fontSize: 16, lineHeight: 23, textAlign: 'center', color: colors.muted, marginTop: 8 },
+  buttons: { gap: 10, marginTop: 22 },
+});
