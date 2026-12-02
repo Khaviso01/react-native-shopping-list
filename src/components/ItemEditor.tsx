@@ -66,3 +66,84 @@ export default function ItemEditor({ visible, item, onClose }: ItemEditorProps) 
     }
     onClose();
   };
+
+  return (
+    <ModalShell visible={visible} onClose={onClose}>
+      <View style={styles.header}>
+        <Text accessibilityRole="header" style={styles.title}>
+          {isEditing ? 'Edit Item' : 'Add Item'}
+        </Text>
+        <Pressable onPress={onClose} hitSlop={10} style={styles.closeButton} accessibilityRole="button" accessibilityLabel="Close">
+          <Ionicons name="close" size={28} color={colors.ink} />
+        </Pressable>
+      </View>
+
+      <Text style={styles.label}>Item name</Text>
+      <View style={[styles.field, !!error && styles.fieldError]}>
+        <Ionicons name="bag-handle-outline" size={20} color={colors.muted} />
+        <TextInput
+          value={name}
+          onChangeText={(text) => {
+            setName(text);
+            setError(null);
+          }}
+          placeholder="e.g. Apples"
+          placeholderTextColor="#9A948B"
+          maxLength={MAX_NAME + 10}
+          autoFocus={!isEditing}
+          accessibilityLabel="Item name"
+          style={styles.input}
+        />
+      </View>
+
+      <Text style={styles.label}>Details (optional)</Text>
+      <View style={styles.field}>
+        <Ionicons name="pricetag-outline" size={20} color={colors.muted} />
+        <TextInput
+          value={note}
+          onChangeText={setNote}
+          placeholder="e.g. 2 L, 1 loaf, 12 pack"
+          placeholderTextColor="#9A948B"
+          maxLength={MAX_NOTE + 10}
+          returnKeyType="done"
+          onSubmitEditing={handleSave}
+          accessibilityLabel="Details, optional"
+          style={styles.input}
+        />
+      </View>
+
+      <Text style={styles.label}>Quantity</Text>
+      <View style={styles.stepper}>
+        <Pressable onPress={() => changeQuantity(-1)} style={styles.stepButton} accessibilityRole="button" accessibilityLabel="Decrease quantity">
+          <Ionicons name="remove" size={24} color={colors.ink} />
+        </Pressable>
+        <TextInput
+          value={quantityText}
+          onChangeText={(text) => {
+            // Only allow up to two digits
+            setQuantityText(text.replace(/[^0-9]/g, '').slice(0, 2));
+            setError(null);
+          }}
+          keyboardType="number-pad"
+          accessibilityLabel="Quantity"
+          style={styles.quantityInput}
+        />
+        <Pressable onPress={() => changeQuantity(1)} style={styles.stepButton} accessibilityRole="button" accessibilityLabel="Increase quantity">
+          <Ionicons name="add" size={24} color={colors.ink} />
+        </Pressable>
+      </View>
+
+      {!!error && (
+        <View style={styles.errorRow} accessibilityRole="alert" accessibilityLiveRegion="assertive">
+          <Ionicons name="alert-circle" size={18} color={colors.danger} />
+          <Text style={styles.errorText}>{error}</Text>
+        </View>
+      )}
+
+      <View style={styles.buttons}>
+        <Button title={isEditing ? 'Save Changes' : 'Add to List'} onPress={handleSave} />
+        <Button title="Cancel" variant="secondary" onPress={onClose} />
+      </View>
+    </ModalShell>
+  );
+}
