@@ -190,5 +190,8 @@ const styles = StyleSheet.create({
         color: colors.ink,
         backgroundColor: colors.card,
     },
+    errorRow: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 14 },
+    errorText: { flex: 1, fontFamily: fonts.semibold, fontSize: 14, color: colors.danger },
+    buttons: { gap: 10, marginTop: 22 },
 
 });
