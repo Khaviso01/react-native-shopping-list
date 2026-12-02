@@ -11,8 +11,29 @@ import { colors, fonts, radius } from '../theme';
 
 // Props for ItemEditor modal; passing a non-null item switches into edit mode
 interface ItemEditorProps {
-interface ItemEditorProps {
   visible: boolean;
   item: Item | null;
   onClose: () => void;
 }
+
+// Popup used for both adding and editing an item.
+// Pass item={null} to add a new item, or an existing item to edit it.
+export default function ItemEditor({ visible, item, onClose }: ItemEditorProps) {
+  const dispatch = useDispatch();
+  const items = useSelector(selectItems);
+  const isEditing = item !== null;
+
+  // What the user has typed so far
+  const [name, setName] = useState('');
+  const [note, setNote] = useState('');
+  const [quantityText, setQuantityText] = useState('1');
+  const [error, setError] = useState<string | null>(null);
+
+  // Each time the popup opens, fill the form with the item (or empty values for a new item)
+  useEffect(() => {
+    if (!visible) return;
+    setName(item?.name ?? '');
+    setNote(item?.note ?? '');
+    setQuantityText(String(item?.quantity ?? 1));
+    setError(null);
+  }, [visible, item]);
