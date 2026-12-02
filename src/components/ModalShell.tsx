@@ -53,3 +53,21 @@ export default function ModalShell({ visible, onClose, variant = 'sheet', childr
     </Modal>
   );
 }
+
+const styles = StyleSheet.create({
+  fill: { flex: 1 },
+  backdrop: { flex: 1, backgroundColor: colors.overlay, alignItems: 'center' },
+  backdropCentered: { justifyContent: 'center', padding: 20 },
+  backdropBottom: { justifyContent: 'flex-end' },
+  card: { width: '100%', backgroundColor: colors.bg, padding: 20 },
+  cardSheet: { borderTopLeftRadius: 32, borderTopRightRadius: 32 },
+  cardCentered: { borderRadius: 28, padding: 24 },
+  handle: {
+    alignSelf: 'center',
+    width: 44,
+    height: 5,
+    borderRadius: 3,
+    backgroundColor: '#CFC8BF',
+    marginBottom: 14,
+  },
+});
