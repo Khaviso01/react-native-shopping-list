@@ -37,3 +37,32 @@ export default function ItemEditor({ visible, item, onClose }: ItemEditorProps) 
     setQuantityText(String(item?.quantity ?? 1));
     setError(null);
   }, [visible, item]);
+
+  // Turn the quantity text into a number (an empty box becomes NaN, which fails validation)
+  const quantity = quantityText === '' ? NaN : parseInt(quantityText, 10);
+
+  // Used by the − and + buttons. Keeps the quantity between 1 and 99.
+  const changeQuantity = (amount: number) => {
+    const current = Number.isInteger(quantity) ? quantity : MIN_QTY;
+    const next = Math.min(MAX_QTY, Math.max(MIN_QTY, current + amount));
+    setQuantityText(String(next));
+    setError(null);
+  };
+
+    // Check the form, then add or edit the item in Redux
+  const handleSave = () => {
+    const values = { name, note, quantity };
+
+    const problem = validateItem(values, items, item?.id ?? null);
+    if (problem) {
+      setError(problem);
+      return;
+    }
+
+    if (item) {
+      dispatch(editItem({ id: item.id, changes: values }));
+    } else {
+      dispatch(addItem(values));
+    }
+    onClose();
+  };
