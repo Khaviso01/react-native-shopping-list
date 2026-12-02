@@ -73,5 +73,23 @@ const styles = StyleSheet.create({
     paddingRight: 6,
     minHeight: 68,
   },
+  main: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 14,
+    paddingVertical: 12,
+    paddingLeft: 14,
+    minHeight: 68,
+  },
+  checkbox: {
+    width: 26,
+    height: 26,
+    borderRadius: 7,
+    borderWidth: 2,
+    borderColor: '#8D877F',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   
 });
