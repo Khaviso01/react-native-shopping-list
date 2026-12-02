@@ -62,3 +62,16 @@ export default function ItemRow({ item, width, onToggle, onOpenMenu }: ItemRowPr
         </View>
     );
 }
+
+const styles = StyleSheet.create({
+  card: {
+    ...shadow,
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: colors.card,
+    borderRadius: radius.medium,
+    paddingRight: 6,
+    minHeight: 68,
+  },
+  
+});
