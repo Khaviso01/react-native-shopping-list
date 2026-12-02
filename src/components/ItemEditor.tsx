@@ -150,3 +150,22 @@ export default function ItemEditor({ visible, item, onClose }: ItemEditorProps) 
 
 // Removes the browser's default outline on inputs (web only)
 const noOutline = Platform.select<TextStyle>({ web: { outlineStyle: 'none' } as TextStyle, default: {} });
+
+const styles = StyleSheet.create({
+  header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 10 },
+  title: { fontFamily: fonts.extrabold, fontSize: 28, letterSpacing: -0.5, color: colors.ink },
+  closeButton: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
+  label: { fontFamily: fonts.semibold, fontSize: 14, color: colors.ink, marginTop: 12, marginBottom: 6 },
+  field: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    minHeight: 52,
+    paddingHorizontal: 14,
+    borderRadius: radius.large,
+    borderWidth: 1.5,
+    borderColor: colors.line,
+    backgroundColor: colors.card,
+  },
+  
+});
