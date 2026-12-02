@@ -147,3 +147,6 @@ export default function ItemEditor({ visible, item, onClose }: ItemEditorProps) 
     </ModalShell>
   );
 }
+
+// Removes the browser's default outline on inputs (web only)
+const noOutline = Platform.select<TextStyle>({ web: { outlineStyle: 'none' } as TextStyle, default: {} });
