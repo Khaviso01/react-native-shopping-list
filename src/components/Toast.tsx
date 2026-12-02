@@ -15,3 +15,49 @@ export default function Toast() {
 
   // 0 = hidden, 1 = visible
   const opacity = useRef(new Animated.Value(0)).current;
+
+  // Run every time a new message arrives
+  useEffect(() => {
+    if (!notice) return undefined;
+
+    // The native driver is not available on web
+    const useNativeDriver = Platform.OS !== 'web';
+
+    // Let screen readers read the message out loud
+    if (Platform.OS !== 'web') AccessibilityInfo.announceForAccessibility(notice.message);
+
+    // Fade in, wait, fade out, then clear the message from the store
+    Animated.timing(opacity, { toValue: 1, duration: 180, useNativeDriver }).start();
+
+    const showFor = notice.type === 'error' ? 3600 : 2400;
+    const timer = setTimeout(() => {
+      Animated.timing(opacity, { toValue: 0, duration: 200, useNativeDriver }).start(() => {
+        dispatch(dismissNotice());
+      });
+    }, showFor);
+
+    return () => clearTimeout(timer);
+  }, [notice?.seq]);
+
+  if (!notice) return null;
+
+  const isError = notice.type === 'error';
+
+  return (
+    <Animated.View
+      pointerEvents="none"
+      accessibilityRole="alert"
+      accessibilityLiveRegion="polite"
+      style={[
+        styles.toast,
+        { top: insets.top + 10, opacity, backgroundColor: isError ? colors.danger : colors.ink },
+      ]}
+    >
+      <Ionicons
+        name={isError ? 'alert-circle' : 'checkmark-circle'}
+        size={20}
+        color={isError ? colors.white : colors.accent}
+      />
+      <Text style={styles.text}>{notice.message}</Text>
+    </Animated.View>
+  );
