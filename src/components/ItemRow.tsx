@@ -21,6 +21,29 @@ export default function ItemRow({ item, width, onToggle, onOpenMenu }: ItemRowPr
   // and the button opens the edit / delete menu.
   return (
     <View style={[styles.card, { width }]}>
+        <Pressable
+        onPress={() => onToggle(item.id)}
+        style={styles.main}
+        accessibilityRole="checkbox"
+        accessibilityLabel={label}
+        accessibilityState={{ checked: item.purchased }}
+        accessibilityHint={item.purchased ? 'Double tap to mark as not purchased' : 'Double tap to mark as purchased'}
+      >
+        <View style={[styles.checkbox, item.purchased && styles.checkboxChecked]}>
+          {item.purchased && <Ionicons name="checkmark" size={18} color={colors.ink} />}
+        </View>
+
+        <View style={styles.textArea}>
+          <Text numberOfLines={1} style={[styles.name, item.purchased && styles.nameDone]}>
+            {item.name}
+          </Text>
+          {!!item.note && (
+            <Text numberOfLines={1} style={styles.note}>
+              {item.note}
+            </Text>
+          )}
+        </View>
+      </Pressable>
       
     </View>
   );
