@@ -167,5 +167,17 @@ const styles = StyleSheet.create({
     borderColor: colors.line,
     backgroundColor: colors.card,
   },
+   fieldError: { borderColor: colors.danger },
+  input: { ...noOutline, flex: 1, fontFamily: fonts.medium, fontSize: 18, color: colors.ink, paddingVertical: 10 },
+  stepper: {
+    alignSelf: 'flex-start',
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderRadius: radius.large,
+    borderWidth: 1.5,
+    borderColor: colors.line,
+    overflow: 'hidden',
+    backgroundColor: colors.chip,
+  },
   
 });
