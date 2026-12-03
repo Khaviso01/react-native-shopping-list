@@ -13,3 +13,5 @@ export interface SavedData {
   items: Item[];
   userName?: string;
 }
+
+export const STORAGE_KEY = 'shopping-list-app/v1';
