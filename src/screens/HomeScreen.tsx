@@ -57,3 +57,14 @@ export default function HomeScreen() {
     if (itemToDelete) dispatch(deleteItem(itemToDelete.id));
     setItemToDelete(null);
   };
+
+  // Shown when there is nothing to display
+  const emptyMessage = (
+    <View style={styles.empty}>
+      <Ionicons name="cart-outline" size={44} color={colors.muted} />
+      <Text style={styles.emptyTitle}>{items.length ? 'Nothing matches this filter' : 'Your list is empty'}</Text>
+      <Text style={styles.emptyText}>
+        {items.length ? 'Change the filter to see more items.' : 'Tap the + button to add your first item.'}
+      </Text>
+    </View>
+  );
