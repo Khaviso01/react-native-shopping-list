@@ -39,3 +39,47 @@ export default function SettingsScreen() {
     dispatch(clearAll());
     setConfirmOpen(false);
   };
+
+    return (
+    <ScrollView contentContainerStyle={{ padding: pad, paddingBottom: 40 }} keyboardShouldPersistTaps="handled">
+      <Text accessibilityRole="header" style={styles.title}>Settings</Text>
+
+      <View style={styles.card}>
+        <Text style={styles.label}>Your name</Text>
+        <TextInput
+          value={name}
+          onChangeText={setName}
+          maxLength={MAX_USER_NAME}
+          returnKeyType="done"
+          onSubmitEditing={handleSaveName}
+          accessibilityLabel="Your name"
+          style={styles.input}
+        />
+        <Button title="Save name" onPress={handleSaveName} style={styles.cardButton} />
+      </View>
+
+      <View style={styles.card}>
+        <Text style={styles.label}>Your list</Text>
+        <Text style={styles.body}>
+          {stats.total} {stats.total === 1 ? 'item' : 'items'} saved on this device, {stats.purchased} purchased.
+        </Text>
+        <Button
+          title="Delete all items"
+          variant="secondary"
+          disabled={stats.total === 0}
+          onPress={() => setConfirmOpen(true)}
+          style={styles.cardButton}
+        />
+      </View>
+
+      <ConfirmDialog
+        visible={confirmOpen}
+        title="Delete all items?"
+        message="Everything on your shopping list will be removed. This can’t be undone."
+        confirmLabel="Delete all"
+        onConfirm={handleDeleteAll}
+        onCancel={() => setConfirmOpen(false)}
+      />
+    </ScrollView>
+  );
+}
