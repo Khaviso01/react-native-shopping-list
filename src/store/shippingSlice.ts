@@ -36,3 +36,33 @@ export interface ShoppingState {
   notice: Notice | null;
   noticeCount: number;
 }
+
+// What addItem sends to the reducer once the id and date have been filled in
+type NewItemPayload = Required<ItemInput> & { id: string; createdAt: number };
+
+// Checks an item and returns an error message, or null if it is valid.
+// The UI uses this for inline errors and the reducers use it as a safety net.
+export function validateItem(
+  { name, quantity, note = '' }: ItemInput,
+  items: { id: string; name: string }[] = [],
+  ignoreId: string | null = null
+): string | null {
+  const trimmedName = (name ?? '').trim();
+
+  if (!trimmedName) return 'Enter an item name.';
+  if (trimmedName.length > MAX_NAME) return `Item name must be ${MAX_NAME} characters or fewer.`;
+
+  if (!Number.isInteger(quantity) || quantity < MIN_QTY || quantity > MAX_QTY) {
+    return `Quantity must be a whole number from ${MIN_QTY} to ${MAX_QTY}.`;
+  }
+
+  if ((note ?? '').trim().length > MAX_NOTE) return `Details must be ${MAX_NOTE} characters or fewer.`;
+
+  // Block duplicate names (ignoring upper/lower case), except for the item being edited
+  const isDuplicate = items.some(
+    (item) => item.id !== ignoreId && item.name.trim().toLowerCase() === trimmedName.toLowerCase()
+  );
+  if (isDuplicate) return `"${trimmedName}" is already on your list.`;
+
+  return null;
+}
