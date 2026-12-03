@@ -28,3 +28,6 @@ export async function loadPersisted(storage: StorageLike = AsyncStorage): Promis
     userName: typeof data.userName === 'string' ? data.userName : undefined,
   };
 }
+
+// The parts of the store we want to keep between sessions
+const pickSavedData = (state: RootState): SavedData => ({ items: state.shopping.items, userName: state.settings.userName });
