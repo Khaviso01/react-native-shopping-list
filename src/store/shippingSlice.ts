@@ -138,3 +138,26 @@ const shoppingSlice = createSlice({
       item.note = (updated.note ?? '').trim();
       setNotice(state, 'success', `Saved changes to "${item.name}"`);
     },
+
+    // Remove one item from the list
+    deleteItem(state, { payload: id }: PayloadAction<string>) {
+      const item = state.items.find((i) => i.id === id);
+      if (!item) return;
+
+      state.items = state.items.filter((i) => i.id !== id);
+      setNotice(state, 'success', `Deleted "${item.name}"`);
+    },
+
+    // Tick or untick an item as purchased
+    toggleItem: {
+      prepare(id: string, purchasedAt: number = Date.now()) {
+        return { payload: { id, purchasedAt } };
+      },
+      reducer(state, { payload }: PayloadAction<{ id: string; purchasedAt: number }>) {
+        const item = state.items.find((i) => i.id === payload.id);
+        if (!item) return;
+
+        item.purchased = !item.purchased;
+        item.purchasedAt = item.purchased ? payload.purchasedAt : null;
+      },
+    },
