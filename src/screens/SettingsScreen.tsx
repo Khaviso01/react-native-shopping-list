@@ -17,4 +17,19 @@ export default function SettingsScreen() {
   // What the user is typing (saved to Redux only when they press "Save name")
   const [name, setName] = useState(userName);
   const [confirmOpen, setConfirmOpen] = useState(false);
-  
+
+    // Keep the text box in sync if the saved name changes
+  useEffect(() => {
+    setName(userName);
+  }, [userName]);
+
+  // Save the new name, or show an error if the box is empty
+  const handleSaveName = () => {
+    if (!name.trim()) {
+      dispatch(showNotice({ type: 'error', message: 'Enter a name to show in your greeting.' }));
+      return;
+    }
+
+    dispatch(setUserName(name));
+    dispatch(showNotice({ type: 'success', message: 'Name updated' }));
+  };
