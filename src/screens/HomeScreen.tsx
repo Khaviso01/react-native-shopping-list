@@ -45,3 +45,15 @@ export default function HomeScreen() {
     setMenuItem(null);
     setEditor({ open: true, item });
   };
+
+  // Delete chosen from the ⋮ menu: close the menu and ask for confirmation
+  const handleDelete = (item: Item) => {
+    setMenuItem(null);
+    setItemToDelete(item);
+  };
+
+  // Delete confirmed
+  const confirmDelete = () => {
+    if (itemToDelete) dispatch(deleteItem(itemToDelete.id));
+    setItemToDelete(null);
+  };
