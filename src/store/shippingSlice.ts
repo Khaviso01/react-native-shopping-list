@@ -74,3 +74,12 @@ const initialState: ShoppingState = {
   // Counts notices so the toast can tell two identical messages apart
   noticeCount: 0,
 };
+
+// Saves a message that the toast will display
+function setNotice(state: ShoppingState, type: Notice['type'], message: string) {
+  state.noticeCount += 1;
+  state.notice = { seq: state.noticeCount, type, message };
+}
+
+// Simple unique id for a new item
+const makeId = () => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
