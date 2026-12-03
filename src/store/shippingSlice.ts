@@ -161,3 +161,38 @@ const shoppingSlice = createSlice({
         item.purchasedAt = item.purchased ? payload.purchasedAt : null;
       },
     },
+
+     // Remove every purchased item
+    clearPurchased(state) {
+      const count = state.items.filter((i) => i.purchased).length;
+      if (count === 0) {
+        setNotice(state, 'error', 'No purchased items to clear.');
+        return;
+      }
+
+      state.items = state.items.filter((i) => !i.purchased);
+      setNotice(state, 'success', `Cleared ${count} purchased ${count === 1 ? 'item' : 'items'}`);
+    },
+
+    // Remove everything from the list
+    clearAll(state) {
+      state.items = [];
+      setNotice(state, 'success', 'Your list is now empty');
+    },
+
+    // Load the saved list when the app starts
+    hydrateItems(state, { payload }: PayloadAction<Item[] | null>) {
+      state.items = Array.isArray(payload) ? payload : [];
+    },
+
+    // Show a custom message in the toast
+    showNotice(state, { payload }: PayloadAction<{ type: Notice['type']; message: string }>) {
+      setNotice(state, payload.type, payload.message);
+    },
+
+    // Hide the toast
+    dismissNotice(state) {
+      state.notice = null;
+    },
+  },
+});
