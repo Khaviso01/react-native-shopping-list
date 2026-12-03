@@ -31,3 +31,24 @@ export async function loadPersisted(storage: StorageLike = AsyncStorage): Promis
 
 // The parts of the store we want to keep between sessions
 const pickSavedData = (state: RootState): SavedData => ({ items: state.shopping.items, userName: state.settings.userName });
+
+// Saves to the device every time the list or name changes.
+// Call this AFTER loading, so an empty store never overwrites saved data.
+// Returns a function that stops saving.
+export function attachPersistence(
+  store: Pick<AppStore, 'getState' | 'subscribe'>,
+  storage: StorageLike = AsyncStorage,
+  onError: (error: unknown) => void = () => {}
+) {
+  let previous = pickSavedData(store.getState());
+
+  return store.subscribe(() => {
+    const current = pickSavedData(store.getState());
+
+    // Skip if nothing we care about changed (for example, only the toast changed)
+    if (current.items === previous.items && current.userName === previous.userName) return;
+    previous = current;
+
+    Promise.resolve(storage.setItem(STORAGE_KEY, JSON.stringify(current))).catch(onError);
+  });
+}
