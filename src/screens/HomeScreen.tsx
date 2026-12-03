@@ -68,3 +68,63 @@ export default function HomeScreen() {
       </Text>
     </View>
   );
+
+  // FlatList "key" resets the list when the number of columns changes.
+  return (
+    <View style={styles.screen}>
+      <FlatList
+        key={columns}
+        data={visibleItems}
+        keyExtractor={(item) => item.id}
+        numColumns={columns}
+        columnWrapperStyle={columns > 1 ? { gap } : undefined}
+        ItemSeparatorComponent={() => <View style={{ height: gap }} />}
+        ListHeaderComponent={
+          <HomeHeader userName={userName} stats={stats} onFilterPress={() => setFilterMenuOpen(true)} />
+        }
+        ListEmptyComponent={emptyMessage}
+        renderItem={({ item }) => (
+          <ItemRow
+            item={item}
+            width={itemWidth}
+            onToggle={(id: string) => dispatch(toggleItem(id))}
+            onOpenMenu={setMenuItem}
+          />
+        )}
+        contentContainerStyle={{ paddingHorizontal: pad, paddingTop: 16, paddingBottom: 120 }}
+        showsVerticalScrollIndicator={false}
+      />
+
+      <Pressable
+        onPress={() => setEditor({ open: true, item: null })}
+        accessibilityRole="button"
+        accessibilityLabel="Add item"
+        style={({ pressed }) => [styles.addButton, { right: pad }, pressed && styles.pressed]}
+      >
+        <Ionicons name="add" size={34} color={colors.ink} />
+      </Pressable>
+
+      <ItemEditor
+        visible={editor.open}
+        item={editor.item}
+        onClose={() => setEditor({ ...editor, open: false })}
+      />
+      <ItemMenu item={menuItem} onEdit={handleEdit} onDelete={handleDelete} onClose={() => setMenuItem(null)} />
+      <ConfirmDialog
+        visible={itemToDelete !== null}
+        title="Delete item?"
+        message={`“${itemToDelete?.name ?? ''}” will be removed from your shopping list.`}
+        onConfirm={confirmDelete}
+        onCancel={() => setItemToDelete(null)}
+      />
+      <FilterMenu
+        visible={filterMenuOpen}
+        filter={filter}
+        sort={sort}
+        onFilterChange={setFilter}
+        onSortChange={setSort}
+        onClose={() => setFilterMenuOpen(false)}
+      />
+    </View>
+  );
+}
