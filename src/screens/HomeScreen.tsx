@@ -33,4 +33,10 @@ export default function HomeScreen() {
   const [editor, setEditor] = useState<{ open: boolean; item: Item | null }>({ open: false, item: null }); // item = null means "add new"
   const [menuItem, setMenuItem] = useState<Item | null>(null); // item whose ⋮ menu is open
   const [itemToDelete, setItemToDelete] = useState<Item | null>(null); // item waiting for delete confirmation
+
+    // Apply the filter, then the sort
+  let visibleItems = items;
+  if (filter === 'toBuy') visibleItems = visibleItems.filter((item) => !item.purchased);
+  if (filter === 'purchased') visibleItems = visibleItems.filter((item) => item.purchased);
+  if (sort === 'az') visibleItems = [...visibleItems].sort((a, b) => a.name.localeCompare(b.name));
   
