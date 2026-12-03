@@ -46,3 +46,42 @@ export default function HistoryScreen() {
       )}
     </View>
   );
+
+  // Shown when nothing has been bought yet
+  const emptyMessage = (
+    <View style={styles.empty}>
+      <Ionicons name="time-outline" size={44} color={colors.muted} />
+      <Text style={styles.emptyTitle}>No purchases yet</Text>
+      <Text style={styles.emptyText}>Items you check off on Home will show up here.</Text>
+    </View>
+  );
+
+  // One row per purchased item, with "move back" and "delete" buttons
+  const renderRow = ({ item }: { item: Item }) => (
+    <View style={styles.row}>
+      <View style={styles.rowText}>
+        <Text numberOfLines={1} style={styles.rowName}>
+          {item.name}  ×{item.quantity}
+        </Text>
+        <Text style={styles.rowDate}>Bought {formatDate(item.purchasedAt)}</Text>
+      </View>
+
+      <Pressable
+        onPress={() => dispatch(toggleItem(item.id))}
+        style={styles.iconButton}
+        accessibilityRole="button"
+        accessibilityLabel={`Move ${item.name} back to your list`}
+      >
+        <Ionicons name="arrow-undo-outline" size={22} color={colors.ink} />
+      </Pressable>
+
+      <Pressable
+        onPress={() => dispatch(deleteItem(item.id))}
+        style={styles.iconButton}
+        accessibilityRole="button"
+        accessibilityLabel={`Delete ${item.name}`}
+      >
+        <Ionicons name="trash-outline" size={22} color={colors.danger} />
+      </Pressable>
+    </View>
+  );
