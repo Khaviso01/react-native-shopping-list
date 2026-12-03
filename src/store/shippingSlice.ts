@@ -66,3 +66,11 @@ export function validateItem(
 
   return null;
 }
+
+const initialState: ShoppingState = {
+  items: [],
+  // Message shown in the toast, for example Added "Milk"
+  notice: null,
+  // Counts notices so the toast can tell two identical messages apart
+  noticeCount: 0,
+};
