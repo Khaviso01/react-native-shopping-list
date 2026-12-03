@@ -85,3 +85,30 @@ export default function HistoryScreen() {
       </Pressable>
     </View>
   );
+
+    return (
+    <View style={styles.screen}>
+      <FlatList
+        data={purchasedItems}
+        keyExtractor={(item) => item.id}
+        renderItem={renderRow}
+        ListHeaderComponent={header}
+        ListEmptyComponent={emptyMessage}
+        ItemSeparatorComponent={() => <View style={{ height: 10 }} />}
+        contentContainerStyle={{ paddingHorizontal: pad, paddingTop: 16, paddingBottom: 40 }}
+      />
+
+      <ConfirmDialog
+        visible={confirmOpen}
+        title="Clear purchased?"
+        message="All purchased items will be removed from your shopping list."
+        confirmLabel="Clear"
+        onConfirm={() => {
+          dispatch(clearPurchased());
+          setConfirmOpen(false);
+        }}
+        onCancel={() => setConfirmOpen(false)}
+      />
+    </View>
+  );
+}
