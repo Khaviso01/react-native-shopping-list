@@ -20,3 +20,17 @@ export default function HomeScreen() {
   const items = useSelector(selectItems);
   const stats = useSelector(selectStats);
   const userName = useSelector(selectUserName);
+
+   // Layout sizes for the current screen
+  const { pad, columns, gap, itemWidth } = useResponsive();
+
+  // Filter and sort choices
+  const [filter, setFilter] = useState<FilterKey>('all');
+  const [sort, setSort] = useState<SortKey>('newest');
+
+  // Which popups are open
+  const [filterMenuOpen, setFilterMenuOpen] = useState(false);
+  const [editor, setEditor] = useState<{ open: boolean; item: Item | null }>({ open: false, item: null }); // item = null means "add new"
+  const [menuItem, setMenuItem] = useState<Item | null>(null); // item whose ⋮ menu is open
+  const [itemToDelete, setItemToDelete] = useState<Item | null>(null); // item waiting for delete confirmation
+  
