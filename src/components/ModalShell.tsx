@@ -12,6 +12,8 @@ interface ModalShellProps {
 }
 
 // Shared popup wrapper.
+// - Phones: slides up from the bottom as a sheet.
+// - Tablets, or variant="dialog": a centred card.
 export default function ModalShell({ visible, onClose, variant = 'sheet', children }: ModalShellProps) {
   const { isTablet } = useResponsive();
   const insets = useSafeAreaInsets();

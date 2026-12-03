@@ -9,7 +9,17 @@ interface ProgressRingProps {
   strokeWidth?: number;
 }
 
- // The yellow circle is rotated so it starts at the top.
+// Circle that fills up to show a percentage (0 to 100)
+export default function ProgressRing({ percent, size = 76, strokeWidth = 8 }: ProgressRingProps) {
+  const radius = (size - strokeWidth) / 2;
+  const circumference = 2 * Math.PI * radius;
+
+  // How much of the circle outline is left empty
+  const emptyPart = circumference * (1 - percent / 100);
+  const center = size / 2;
+
+  // Draws a grey circle with a yellow circle on top.
+  // The yellow circle is rotated so it starts at the top.
   return (
     <View
       style={{ width: size, height: size, alignItems: 'center', justifyContent: 'center' }}

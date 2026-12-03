@@ -61,3 +61,22 @@ export default function Toast() {
       <Text style={styles.text}>{notice.message}</Text>
     </Animated.View>
   );
+}
+
+const styles = StyleSheet.create({
+  toast: {
+    ...shadow,
+    position: 'absolute',
+    alignSelf: 'center',
+    maxWidth: 440,
+    marginHorizontal: 16,
+    zIndex: 50,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    paddingVertical: 12,
+    paddingHorizontal: 16,
+    borderRadius: radius.pill,
+  },
+  text: { fontFamily: fonts.semibold, fontSize: 14, color: colors.white, flexShrink: 1 },
+});

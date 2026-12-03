@@ -86,7 +86,7 @@ export default function HistoryScreen() {
     </View>
   );
 
-    return (
+  return (
     <View style={styles.screen}>
       <FlatList
         data={purchasedItems}
