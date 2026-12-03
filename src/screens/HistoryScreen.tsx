@@ -17,3 +17,32 @@ export default function HistoryScreen() {
   const items = useSelector(selectItems);
   const { pad } = useResponsive();
   const [confirmOpen, setConfirmOpen] = useState(false);
+
+  // Only purchased items, most recently bought first
+  const purchasedItems = items
+    .filter((item) => item.purchased)
+    .sort((a, b) => (b.purchasedAt ?? 0) - (a.purchasedAt ?? 0));
+
+  const count = purchasedItems.length;
+
+  // Title, count and the "Clear purchased" button
+  const header = (
+    <View style={styles.header}>
+      <Text accessibilityRole="header" style={styles.title}>History</Text>
+      <Text style={styles.subtitle}>
+        {count} purchased {count === 1 ? 'item' : 'items'}
+      </Text>
+
+      {count > 0 && (
+        <Pressable
+          onPress={() => setConfirmOpen(true)}
+          style={styles.clearButton}
+          accessibilityRole="button"
+          accessibilityLabel="Clear all purchased items"
+        >
+          <Ionicons name="trash-outline" size={18} color={colors.danger} />
+          <Text style={styles.clearText}>Clear purchased</Text>
+        </Pressable>
+      )}
+    </View>
+  );
