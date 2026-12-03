@@ -33,3 +33,9 @@ export default function SettingsScreen() {
     dispatch(setUserName(name));
     dispatch(showNotice({ type: 'success', message: 'Name updated' }));
   };
+
+  // Delete every item after the user confirms
+  const handleDeleteAll = () => {
+    dispatch(clearAll());
+    setConfirmOpen(false);
+  };
