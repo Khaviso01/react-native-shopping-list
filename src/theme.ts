@@ -1,4 +1,4 @@
-import { Platform } from 'react-native';
+import { Platform, TextStyle } from 'react-native';
 
 // Colours used across the whole app
 export const colors = {
@@ -40,3 +40,10 @@ export const shadow = Platform.select({
     elevation: 2,
   },
 });
+
+// Removes the browser's default outline on text inputs (web only).
+// It is cast through unknown because some React Native versions do not list "none" as a valid outlineStyle.
+export const noOutline = Platform.select({
+  web: { outlineStyle: 'none' },
+  default: {},
+}) as unknown as TextStyle;

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { View, Text, TextInput, Pressable, Platform, StyleSheet, TextStyle } from 'react-native';
+import { View, Text, TextInput, Pressable, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useDispatch, useSelector } from 'react-redux';
 import ModalShell from './ModalShell';
@@ -7,7 +7,7 @@ import Button from './Button';
 import {
   addItem, editItem, selectItems, validateItem, Item, MAX_NAME, MAX_NOTE, MIN_QTY, MAX_QTY,
 } from '../store/shoppingSlice';
-import { colors, fonts, radius } from '../theme';
+import { colors, fonts, noOutline, radius } from '../theme';
 
 interface ItemEditorProps {
   visible: boolean;
@@ -146,9 +146,6 @@ export default function ItemEditor({ visible, item, onClose }: ItemEditorProps) 
     </ModalShell>
   );
 }
-
-// Removes the browser's default outline on inputs (web only)
-const noOutline = Platform.select<TextStyle>({ web: { outlineStyle: 'none' } as TextStyle, default: {} });
 
 const styles = StyleSheet.create({
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 10 },

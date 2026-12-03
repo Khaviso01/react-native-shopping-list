@@ -1,11 +1,11 @@
 import React, { useEffect, useState } from 'react';
-import { View, Text, TextInput, ScrollView, Platform, StyleSheet } from 'react-native';
+import { View, Text, TextInput, ScrollView, StyleSheet } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 import { selectUserName, setUserName, MAX_USER_NAME } from '../store/settingsSlice';
 import { selectStats, clearAll, showNotice } from '../store/shoppingSlice';
 import Button from '../components/Button';
 import ConfirmDialog from '../components/ConfirmDialog';
-import { colors, fonts, radius, shadow } from '../theme';
+import { colors, fonts, noOutline, radius, shadow } from '../theme';
 import useResponsive from '../hooks/useResponsive';
 
 export default function SettingsScreen() {
@@ -83,9 +83,6 @@ export default function SettingsScreen() {
     </ScrollView>
   );
 }
-
-// Removes the browser's default outline on inputs (web only)
-const noOutline = Platform.select({ web: { outlineStyle: 'none' }, default: {} });
 
 const styles = StyleSheet.create({
   title: { fontFamily: fonts.extrabold, fontSize: 32, letterSpacing: -0.8, color: colors.ink, marginBottom: 8 },
