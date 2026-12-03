@@ -83,3 +83,14 @@ export default function SettingsScreen() {
     </ScrollView>
   );
 }
+
+// Removes the browser's default outline on inputs (web only)
+const noOutline = Platform.select({ web: { outlineStyle: 'none' }, default: {} });
+
+const styles = StyleSheet.create({
+  title: { fontFamily: fonts.extrabold, fontSize: 32, letterSpacing: -0.8, color: colors.ink, marginBottom: 8 },
+  card: { ...shadow, backgroundColor: colors.card, borderRadius: radius.large, padding: 18, marginTop: 16 },
+  label: { fontFamily: fonts.semibold, fontSize: 14, color: colors.muted, marginBottom: 8 },
+  body: { fontFamily: fonts.regular, fontSize: 16, lineHeight: 23, color: colors.ink },
+ 
+});
