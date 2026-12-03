@@ -83,3 +83,33 @@ function setNotice(state: ShoppingState, type: Notice['type'], message: string) 
 
 // Simple unique id for a new item
 const makeId = () => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+
+const shoppingSlice = createSlice({
+  name: 'shopping',
+  initialState,
+  reducers: {
+    // Add a new item to the top of the list.
+    // "prepare" creates the id and date so the reducer itself stays predictable.
+    addItem: {
+      prepare({ name, quantity = 1, note = '', id, createdAt }: ItemInput & { id?: string; createdAt?: number }) {
+        return { payload: { name, quantity, note, id: id ?? makeId(), createdAt: createdAt ?? Date.now() } };
+      },
+      reducer(state, { payload }: PayloadAction<NewItemPayload>) {
+        const error = validateItem(payload, state.items);
+        if (error) {
+          setNotice(state, 'error', error);
+          return;
+        }
+
+        state.items.unshift({
+          id: payload.id,
+          name: payload.name.trim(),
+          note: payload.note.trim(),
+          quantity: payload.quantity,
+          purchased: false,
+          createdAt: payload.createdAt,
+          purchasedAt: null,
+        });
+        setNotice(state, 'success', `Added "${payload.name.trim()}"`);
+      },
+    },
