@@ -39,4 +39,9 @@ export default function HomeScreen() {
   if (filter === 'toBuy') visibleItems = visibleItems.filter((item) => !item.purchased);
   if (filter === 'purchased') visibleItems = visibleItems.filter((item) => item.purchased);
   if (sort === 'az') visibleItems = [...visibleItems].sort((a, b) => a.name.localeCompare(b.name));
-  
+
+   // Edit chosen from the ⋮ menu: close the menu and open the editor
+  const handleEdit = (item: Item) => {
+    setMenuItem(null);
+    setEditor({ open: true, item });
+  };
