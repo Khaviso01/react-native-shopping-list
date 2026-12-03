@@ -104,5 +104,5 @@ const styles = StyleSheet.create({
         fontSize: 18,
         color: colors.ink,
     },
-
+     cardButton: { marginTop: 14 },
 });
