@@ -7,3 +7,9 @@ export interface StorageLike {
   getItem(key: string): Promise<string | null>;
   setItem(key: string, value: string): Promise<void>;
 }
+
+// What we keep on the device
+export interface SavedData {
+  items: Item[];
+  userName?: string;
+}
