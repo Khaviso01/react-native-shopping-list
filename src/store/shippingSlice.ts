@@ -113,3 +113,28 @@ const shoppingSlice = createSlice({
         setNotice(state, 'success', `Added "${payload.name.trim()}"`);
       },
     },
+
+    // Change the name, details or quantity of an existing item
+    editItem(state, { payload }: PayloadAction<{ id: string; changes: Partial<ItemInput> }>) {
+      const { id, changes } = payload;
+
+      const item = state.items.find((i) => i.id === id);
+      if (!item) {
+        setNotice(state, 'error', 'That item no longer exists.');
+        return;
+      }
+
+      // Start from the current values and apply only what was changed
+      const updated = { name: item.name, quantity: item.quantity, note: item.note, ...changes };
+
+      const error = validateItem(updated, state.items, id);
+      if (error) {
+        setNotice(state, 'error', error);
+        return;
+      }
+
+      item.name = updated.name.trim();
+      item.quantity = updated.quantity;
+      item.note = (updated.note ?? '').trim();
+      setNotice(state, 'success', `Saved changes to "${item.name}"`);
+    },
