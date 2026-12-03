@@ -15,3 +15,16 @@ export interface SavedData {
 }
 
 export const STORAGE_KEY = 'shopping-list-app/v1';
+
+// Reads the saved list and name from the device.
+// Returns null if nothing has been saved yet.
+export async function loadPersisted(storage: StorageLike = AsyncStorage): Promise<SavedData | null> {
+  const saved = await storage.getItem(STORAGE_KEY);
+  if (!saved) return null;
+
+  const data = JSON.parse(saved);
+  return {
+    items: Array.isArray(data.items) ? data.items : [],
+    userName: typeof data.userName === 'string' ? data.userName : undefined,
+  };
+}
