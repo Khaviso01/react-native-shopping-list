@@ -112,3 +112,29 @@ export default function HistoryScreen() {
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  screen: { flex: 1 },
+  header: { marginBottom: 16 },
+  title: { fontFamily: fonts.extrabold, fontSize: 32, letterSpacing: -0.8, color: colors.ink },
+  subtitle: { fontFamily: fonts.regular, fontSize: 16, color: colors.muted, marginTop: 6 },
+  clearButton: { flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start', marginTop: 14, minHeight: 44 },
+  clearText: { fontFamily: fonts.bold, fontSize: 15, color: colors.danger },
+  row: {
+    ...shadow,
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: colors.card,
+    borderRadius: radius.medium,
+    paddingLeft: 16,
+    paddingRight: 6,
+    minHeight: 64,
+  },
+  rowText: { flex: 1 },
+  rowName: { fontFamily: fonts.bold, fontSize: 17, color: colors.ink },
+  rowDate: { fontFamily: fonts.regular, fontSize: 13, color: colors.muted, marginTop: 2 },
+  iconButton: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
+  empty: { alignItems: 'center', paddingVertical: 56, gap: 6 },
+  emptyTitle: { fontFamily: fonts.extrabold, fontSize: 18, color: colors.ink, marginTop: 8 },
+  emptyText: { fontFamily: fonts.regular, fontSize: 15, color: colors.muted, textAlign: 'center' },
+});
