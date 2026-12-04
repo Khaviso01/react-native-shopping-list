@@ -6,8 +6,20 @@
     "orientation": "default",
     "userInterfaceStyle": "light",
     "backgroundColor": "#FBF7F2",
-    "ios": { "supportsTablet": true },
-    "android": { "backgroundColor": "#FBF7F2" },
-    "web": { "bundler": "metro" }
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "backgroundColor": "#FBF7F2",
+      "package": "com.khavisoo.shoppinglistapp"
+    },
+    "web": {
+      "bundler": "metro"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "2a773e2e-b1be-4681-bae0-bef5b07e9e8f"
+      }
+    }
   }
 }

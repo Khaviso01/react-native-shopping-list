@@ -2,6 +2,8 @@
 
 A React Native (Expo) shopping list that uses **Redux Toolkit** for state, saves to the device with **AsyncStorage**, is written in **TypeScript**, uses the **Geist** typeface, and adapts to phones, tablets and the web.
 
+(Download the Application APK here)[]
+
 ## Application Preview
 
 <img src="assets/rn-shopping-list-preview.png" alt="Shopping List app preview" width="600"/>
