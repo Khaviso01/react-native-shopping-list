@@ -4,6 +4,10 @@ A React Native (Expo) shopping list that uses **Redux Toolkit** for state, saves
 
 ---
 
+## Application Preview
+
+<img src="assets/rn-shopping-list-preview.png" alt="medioptima app preview" width="600"/>
+
 ## Developer guide
 
 ### Requirements

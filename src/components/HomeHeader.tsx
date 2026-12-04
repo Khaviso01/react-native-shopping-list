@@ -4,6 +4,8 @@ import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import ProgressRing from './ProgressRing';
 import { colors, fonts, radius, shadow } from '../theme';
 import { selectStats } from '../store/shoppingSlice';
+import { HugeiconsIcon } from '@hugeicons/react-native'
+import { WavingHand02Icon } from '@hugeicons/core-free-icons'
 
 interface HomeHeaderProps {
   userName: string;
@@ -30,13 +32,16 @@ export default function HomeHeader({ userName, stats, onFilterPress }: HomeHeade
         <View style={styles.greetingText}>
           <Text accessibilityRole="header" style={styles.greeting}>
             {getGreeting()},{'\n'}
-            {userName} 👋
+            {userName} <View>
+              <HugeiconsIcon
+                icon={WavingHand02Icon}
+                size={34}
+                color="black"
+                strokeWidth={1.5}
+              />
+            </View>
           </Text>
           <Text style={styles.subtitle}>Here’s your shopping list.</Text>
-        </View>
-
-        <View style={styles.avatar} accessibilityLabel={`Signed in as ${userName}`}>
-          <Text style={styles.avatarText}>{initials}</Text>
         </View>
       </View>
 
@@ -58,7 +63,6 @@ export default function HomeHeader({ userName, stats, onFilterPress }: HomeHeade
       </View>
 
       <View style={styles.listTitleRow}>
-        <Text accessibilityRole="header" style={styles.listTitle}>My List</Text>
 
         <Pressable
           onPress={onFilterPress}

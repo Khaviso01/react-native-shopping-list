@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, Text, FlatList, Pressable, StyleSheet } from 'react-native';
+import { View, Text, Image, FlatList, Pressable, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useDispatch, useSelector } from 'react-redux';
 import { selectItems, selectStats, toggleItem, deleteItem, Item } from '../store/shoppingSlice';
@@ -61,7 +61,12 @@ export default function HomeScreen() {
   // Shown when there is nothing to display
   const emptyMessage = (
     <View style={styles.empty}>
-      <Ionicons name="cart-outline" size={44} color={colors.muted} />
+      <Image
+        source={require('../../assets/shop-list-state.png')}
+        style={styles.emptyImage}
+        resizeMode="contain"
+        accessibilityLabel="Empty shopping list"
+      />
       <Text style={styles.emptyTitle}>{items.length ? 'Nothing matches this filter' : 'Your list is empty'}</Text>
       <Text style={styles.emptyText}>
         {items.length ? 'Change the filter to see more items.' : 'Tap the + button to add your first item.'}
@@ -146,5 +151,6 @@ const styles = StyleSheet.create({
   pressed: { opacity: 0.85 },
   empty: { alignItems: 'center', paddingVertical: 48, gap: 6 },
   emptyTitle: { fontFamily: fonts.extrabold, fontSize: 18, color: colors.ink, marginTop: 8 },
+  emptyImage: { width: 120, height: 120 },
   emptyText: { fontFamily: fonts.regular, fontSize: 15, color: colors.muted, textAlign: 'center' },
 });

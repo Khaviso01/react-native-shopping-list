@@ -50,7 +50,7 @@ export default function HistoryScreen() {
   // Shown when nothing has been bought yet
   const emptyMessage = (
     <View style={styles.empty}>
-      <Ionicons name="time-outline" size={44} color={colors.muted} />
+      <Ionicons name="time-outline" size={80} color={colors.muted} />
       <Text style={styles.emptyTitle}>No purchases yet</Text>
       <Text style={styles.emptyText}>Items you check off on Home will show up here.</Text>
     </View>

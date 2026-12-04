@@ -9,7 +9,7 @@ export default function useResponsive() {
   const isTablet = width >= 768;
 
   // Keep content in a centred column on big screens
-  const contentWidth = Math.min(width, 900);
+  const contentWidth = Math.min(width, 1200);
 
   // Side padding, and how many columns the shopping list uses
   const pad = isTablet ? 32 : 20;

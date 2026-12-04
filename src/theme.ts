@@ -2,12 +2,12 @@ import { Platform, TextStyle } from 'react-native';
 
 // Colours used across the whole app
 export const colors = {
-  bg: '#FBF7F2',
+  bg: '#ececec',
   card: '#FFFDFB',
   ink: '#14120F',
   muted: '#6B665F',
   accent: '#FBBF05',
-  accentSoft: '#FCE79A',
+  accentSoft: '#e0e0e0',
   chip: '#EFEAE4',
   line: '#E4DDD4',
   danger: '#D91E1E',

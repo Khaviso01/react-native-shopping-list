@@ -3,6 +3,7 @@ import { View, Pressable, Text, StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { colors, fonts, radius } from '../theme';
+import useResponsive from '../hooks/useResponsive';
 
 export type TabKey = 'home' | 'history' | 'settings';
 
@@ -23,9 +24,15 @@ interface BottomNavProps {
 export default function BottomNav({ activeTab, onChange }: BottomNavProps) {
   const insets = useSafeAreaInsets();
 
+  // Same width as the main app column, so the nav lines up with the content above it
+  const { contentWidth } = useResponsive();
+
   // The selected tab shows a filled icon, the others show an outline icon.
   return (
-    <View style={[styles.bar, { paddingBottom: Math.max(insets.bottom, 8) }]} accessibilityRole="tablist">
+    <View
+      style={[styles.bar, { maxWidth: contentWidth, paddingBottom: Math.max(insets.bottom, 8) }]}
+      accessibilityRole="tablist"
+    >
       <View style={styles.row}>
         {TABS.map((tab) => {
           const isActive = activeTab === tab.key;
@@ -52,15 +59,16 @@ export default function BottomNav({ activeTab, onChange }: BottomNavProps) {
 }
 
 const styles = StyleSheet.create({
+  // The bar fills the width of the app column (maxWidth is set above)
   bar: {
     width: '100%',
-    alignItems: 'center',
     backgroundColor: colors.bg,
     borderTopWidth: 1,
     borderTopColor: colors.line,
     paddingTop: 8,
   },
-  row: { width: '100%', maxWidth: 560, flexDirection: 'row', paddingHorizontal: 12 },
+  // Tabs are spread evenly across the full bar
+  row: { width: '100%', flexDirection: 'row', paddingHorizontal: 12 },
   tabWrapper: { flex: 1, alignItems: 'center' },
   tab: {
     minWidth: 76,
